@@ -2,7 +2,7 @@ import os
 import environ
 
 env = environ.Env(DEBUG=(bool, False))
-environ.Env.read_env(os.path.join(os.path.dirname(os.path.dirname(__file__)), '.env'))  # локально .env, на сервере - переменные окружения
+environ.Env.read_env(os.path.join(os.path.dirname(os.path.dirname(__file__)), '.env'))
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
