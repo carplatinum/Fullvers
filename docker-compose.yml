@@ -1,10 +1,15 @@
+version: "3.8"
+
 services:
+
   web:
     build:
       context: .
       dockerfile: Dockerfile
     container_name: el_network_web
-    command: gunicorn config.wsgi:application --bind 0.0.0.0:8000
+    command: sh -c "poetry run python manage.py migrate && poetry run python manage.py collectstatic --noinput && poetry run gunicorn config.wsgi:application --bind 0.0.0.0:8000"
+    ports:
+      - "8000:8000"
     volumes:
       - static_volume:/vol/static
       - media_volume:/vol/media
@@ -14,8 +19,6 @@ services:
       - db
       - redis
     restart: always
-    expose:
-      - 8000
 
   celery:
     build:
